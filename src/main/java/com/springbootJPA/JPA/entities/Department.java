@@ -1,0 +1,30 @@
+package com.springbootJPA.JPA.entities;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import javax.print.Doc;
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class Department {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String name;
+
+    @OneToOne
+    @JoinColumn(nullable = false)
+    private Doctor headDoctor;
+
+    @ManyToMany
+    private Set<Doctor> doctors = new HashSet<>();
+}
